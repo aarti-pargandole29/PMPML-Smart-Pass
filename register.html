@@ -1,0 +1,280 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Passenger Registration - PMPML SmartPass</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #FFFFFF;
+            padding: 30px 15px;
+        }
+
+        .container {
+    max-width: 650px;
+    margin: auto;
+    background: #F8FAFC;
+    padding: 30px;
+    border-radius: 12px;
+    border: 1px solid #E5E7EB;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+
+        .heading {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .heading h1 {
+    color: #183F63;
+    margin-bottom: 8px;
+}
+
+        .heading p {
+            color: #666;
+        }
+
+        .form-group {
+            margin-bottom: 17px;
+        }
+
+         label {
+    display: block;
+    margin-bottom: 7px;
+    font-weight: bold;
+    color: #183F63;
+}
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #08783e;
+        }
+
+       button {
+    width: 100%;
+    padding: 13px;
+    background: #2687CC;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #176FAE;
+}
+
+        .back-link {
+    display: block;
+    text-align: center;
+    margin-top: 18px;
+    color: #2687CC;
+    text-decoration: none;
+}
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="heading">
+        <h1>Passenger Registration</h1>
+        <p>Complete your passenger profile for PMPML SmartPass</p>
+    </div>
+
+    <form id="registerForm">
+
+        <div class="form-group">
+            <label for="fullName">Full Name</label>
+            <input type="text" id="fullName"
+                   placeholder="Enter your full name" required>
+        </div>
+
+        <div class="form-group">
+            <label for="dob">Date of Birth</label>
+            <input type="date" id="dob" required>
+        </div>
+
+        <div class="form-group">
+            <label for="age">Age</label>
+            <input type="number" id="age"
+                   placeholder="Age will be calculated automatically"
+                   readonly required>
+        </div>
+
+        <div class="form-group">
+            <label for="gender">Gender</label>
+            <select id="gender" required>
+                <option value="">Select Gender</option>
+                <option value="Female">Female</option>
+                <option value="Male">Male</option>
+                <option value="Other">Other</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="mobile">Mobile Number</label>
+            <input type="tel" id="mobile"
+                   placeholder="Enter 10-digit mobile number"
+                   pattern="[0-9]{10}" maxlength="10" required>
+        </div>
+
+        <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email"
+                   placeholder="Enter your email" required>
+        </div>
+
+        <div class="form-group">
+            <label for="address">Full Address</label>
+            <textarea id="address"
+                      placeholder="Enter your complete address"
+                      required></textarea>
+        </div>
+
+        <button type="submit">Complete Registration</button>
+
+    </form>
+
+    <a href="index.html" class="back-link">
+        Back to Homepage
+    </a>
+
+</div>
+
+<script>
+    
+const dobInput = document.getElementById("dob");
+const ageInput = document.getElementById("age");
+const submitButton = document.querySelector("#registerForm button[type='submit']");
+let csrfToken = "";
+
+async function loadRegistrationSession() {
+    const response = await fetch("/api/auth/me");
+    const status = await response.json();
+    if (!response.ok) {
+        throw new Error(status.detail || "Unable to check your login session.");
+    }
+    if (!status.authenticated) {
+        window.location.href = "login.html";
+        return;
+    }
+    if (status.registered) {
+        window.location.href = "profile.html";
+        return;
+    }
+
+    csrfToken = status.csrfToken;
+    document.getElementById("email").value = status.email || "";
+    document.getElementById("mobile").value = status.mobile || "";
+    submitButton.disabled = false;
+}
+
+submitButton.disabled = true;
+loadRegistrationSession().catch(function(error) {
+    alert(error.message);
+    console.error(error);
+});
+
+// Automatically calculate age
+dobInput.addEventListener("change", function () {
+    const birthDate = new Date(this.value);
+    const today = new Date();
+
+    if (!this.value || birthDate > today) {
+        ageInput.value = "";
+        alert("Please select a valid date of birth.");
+        return;
+    }
+
+    let age = today.getFullYear() - birthDate.getFullYear();
+
+    const birthdayNotReached =
+        today.getMonth() < birthDate.getMonth() ||
+        (today.getMonth() === birthDate.getMonth() &&
+         today.getDate() < birthDate.getDate());
+
+    if (birthdayNotReached) {
+        age--;
+    }
+
+    ageInput.value = age;
+});
+
+// Send registration details to Spring Boot
+document.getElementById("registerForm")
+    .addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    const passenger = {
+        fullName: document.getElementById("fullName").value.trim(),
+        dateOfBirth: dobInput.value,
+        gender: document.getElementById("gender").value,
+        mobile: document.getElementById("mobile").value.trim(),
+        email: document.getElementById("email").value.trim(),
+        address: document.getElementById("address").value.trim()
+    };
+    if (!passenger.dateOfBirth || !ageInput.value) {
+        alert("Please select a valid date of birth.");
+        return;
+    }
+
+    try {
+        const response = await fetch(
+            "/api/passengers/register",
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "X-CSRF-TOKEN": csrfToken
+                },
+                body: JSON.stringify(passenger)
+            }
+        );
+
+        const result = await response.json();
+
+        if (response.ok) {
+            alert("Passenger registration completed. Welcome, " + result.fullName + "!");
+
+            window.location.href = "index.html";
+
+        } else {
+            alert("Registration failed: " + (result.detail || "Please try again."));
+        }
+
+    } catch (error) {
+        alert("Cannot connect to the server. Please check whether your backend is running.");
+        console.error(error);
+    }
+});
+
+</script>
+
+</body>
+</html>

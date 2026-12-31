@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Details | PMPML SmartPass</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        body {
+            min-height: 100vh;
+            background: #ffffff;
+        }
+
+        .payment-container {
+            width: min(100% - 32px, 760px);
+            margin: 42px auto;
+        }
+
+        .payment-container h1 {
+            margin-bottom: 8px;
+            color: #123d70;
+            text-align: center;
+        }
+
+        .payment-subtitle {
+            margin-bottom: 26px;
+            color: #718096;
+            text-align: center;
+        }
+
+        .payment-card {
+            padding: 26px;
+            border: 1px solid #e3ebf4;
+            border-radius: 12px;
+            background: #f8fafc;
+            box-shadow: 0 4px 14px rgba(18, 61, 112, 0.06);
+        }
+
+        .payment-message {
+            padding: 15px;
+            border-radius: 8px;
+            background: #f1f5f9;
+            color: #34495e;
+            text-align: center;
+        }
+
+        .payment-message.error {
+            background: #fef2f2;
+            color: #991b1b;
+        }
+
+        .application-details {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px 22px;
+            margin: 0 0 24px;
+        }
+
+        .application-details div {
+            min-width: 0;
+        }
+
+        .application-details dt {
+            margin-bottom: 5px;
+            color: #718096;
+            font-size: 13px;
+        }
+
+        .application-details dd {
+            margin: 0;
+            color: #26384a;
+            overflow-wrap: anywhere;
+        }
+
+        .application-fee {
+            color: #123d70 !important;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .qr-placeholder {
+            display: grid;
+            min-height: 190px;
+            place-items: center;
+            margin: 8px 0 18px;
+            padding: 20px;
+            border: 2px dashed #cbd5e1;
+            border-radius: 10px;
+            background: #ffffff;
+            color: #52677e;
+            text-align: center;
+        }
+
+        .payment-note {
+            margin-bottom: 16px;
+            color: #718096;
+            font-size: 14px;
+            line-height: 1.5;
+            text-align: center;
+        }
+
+        .payment-reference-form {
+            margin-top: 22px;
+        }
+
+        .payment-reference-form label {
+            display: block;
+            margin-bottom: 7px;
+            color: #183F63;
+            font-weight: 600;
+        }
+
+        .payment-reference-form input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #D1D5DB;
+            border-radius: 6px;
+            background: #ffffff;
+            font-size: 15px;
+        }
+
+        .reference-submit-button {
+            width: 100%;
+            margin-top: 12px;
+            padding: 13px;
+            border: 0;
+            border-radius: 6px;
+            background: #1768ad;
+            color: #ffffff;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .reference-submit-button:hover {
+            background: #0d4d87;
+        }
+
+        .reference-submit-button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .reference-message {
+            margin-top: 12px;
+            color: #52677e;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .reference-message.error {
+            color: #991b1b;
+        }
+
+        .payment-record {
+            margin-top: 18px;
+            padding: 16px;
+            border: 1px solid #e3ebf4;
+            border-radius: 8px;
+            background: #ffffff;
+        }
+
+        .payment-record p + p {
+            margin-top: 8px;
+        }
+
+        .payment-record strong {
+            color: #123d70;
+        }
+
+        .payment-button {
+            width: 100%;
+            padding: 13px;
+            border: 0;
+            border-radius: 6px;
+            background: #1768ad;
+            color: #ffffff;
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        .payment-button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .payment-links {
+            display: flex;
+            justify-content: center;
+            gap: 22px;
+            margin-top: 22px;
+        }
+
+        .payment-links a {
+            color: #1768ad;
+            text-decoration: none;
+        }
+
+        .payment-links a:hover {
+            text-decoration: underline;
+        }
+
+        .retry-button {
+            display: block;
+            margin: 14px auto 0;
+            padding: 10px 18px;
+            border: 0;
+            border-radius: 6px;
+            background: #1768ad;
+            color: #ffffff;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        @media (max-width: 560px) {
+            .payment-container {
+                margin: 24px auto;
+            }
+
+            .payment-card {
+                padding: 20px;
+            }
+
+            .application-details {
+                grid-template-columns: 1fr;
+            }
+
+            .payment-links {
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main class="payment-container">
+        <h1>Pass Payment Details</h1>
+        <p class="payment-subtitle">
+            Review your application and its saved pass fee.
+        </p>
+
+        <section class="payment-card" aria-label="Application payment details">
+            <div id="paymentMessage" class="payment-message" role="status"
+                 aria-live="polite">
+                Loading application details...
+            </div>
+            <button type="button" id="retryButton" class="retry-button" hidden>
+                Try Again
+            </button>
+
+            <div id="paymentDetails" hidden>
+                <dl class="application-details">
+                    <div><dt>Application ID</dt><dd id="applicationId"></dd></div>
+                    <div><dt>Passenger Category</dt><dd id="category"></dd></div>
+                    <div><dt>Starting Stop</dt><dd id="fromStop"></dd></div>
+                    <div><dt>Destination</dt><dd id="toStop"></dd></div>
+                    <div><dt>Pass Duration</dt><dd id="duration"></dd></div>
+                    <div><dt>Application Date</dt><dd id="applicationDate"></dd></div>
+                    <div><dt>Application Status</dt><dd id="status"></dd></div>
+                    <div>
+                        <dt>Pass Fee</dt>
+                        <dd id="feeAmount" class="application-fee"></dd>
+                    </div>
+                </dl>
+
+                <div class="qr-placeholder" role="img"
+                     aria-label="Payment QR Code Coming Soon">
+                    <p>Payment QR Code Coming Soon</p>
+                </div>
+                <p class="payment-note">
+                    This button is disabled. Submitting a reference does not
+                    verify or confirm a payment.
+                </p>
+                <button type="button" class="payment-button" disabled>
+                    I Have Completed Payment
+                </button>
+                <div id="referenceMessage" class="reference-message"
+                     role="status" aria-live="polite"></div>
+                <form id="referenceForm" class="payment-reference-form" hidden>
+                    <label for="transactionReference">
+                        UPI Transaction Reference Number
+                    </label>
+                    <input
+                        type="text"
+                        id="transactionReference"
+                        name="transactionReference"
+                        maxlength="128"
+                        autocomplete="off"
+                        required
+                    >
+                    <button
+                        type="submit"
+                        id="referenceSubmitButton"
+                        class="reference-submit-button"
+                    >
+                        Submit Reference for Review
+                    </button>
+                </form>
+                <div id="paymentRecord" class="payment-record" hidden>
+                    <p>Payment status: <strong id="paymentStatus"></strong></p>
+                    <p>Transaction reference:
+                        <strong id="savedTransactionReference"></strong>
+                    </p>
+                    <p class="payment-note">
+                        <span id="paymentRecordNote"></span>
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <nav class="payment-links" aria-label="Payment page navigation">
+            <a href="my-applications.html">Back to My Applications</a>
+            <a href="index.html">Home</a>
+        </nav>
+    </main>
+
+    <script>
+        const API_BASE_URL = window.location.port === "5500"
+            ? "http://localhost:8080"
+            : window.location.origin;
+        const paymentMessage = document.getElementById("paymentMessage");
+        const paymentDetails = document.getElementById("paymentDetails");
+        const retryButton = document.getElementById("retryButton");
+        const referenceForm = document.getElementById("referenceForm");
+        const referenceSubmitButton =
+            document.getElementById("referenceSubmitButton");
+        const referenceMessage = document.getElementById("referenceMessage");
+        const paymentRecord = document.getElementById("paymentRecord");
+        const applicationId = new URLSearchParams(window.location.search)
+            .get("applicationId");
+        let csrfToken = "";
+
+        function showMessage(message, isError) {
+            paymentMessage.textContent = message;
+            paymentMessage.className = isError
+                ? "payment-message error"
+                : "payment-message";
+            paymentMessage.hidden = false;
+            paymentDetails.hidden = true;
+        }
+
+        async function readJson(response) {
+            const contentType = response.headers.get("content-type") || "";
+            if (contentType.includes("json")) {
+                return response.json();
+            }
+            return {};
+        }
+
+        function formatDate(value) {
+            if (!value) {
+                return "Not available";
+            }
+            const date = new Date(value);
+            if (Number.isNaN(date.getTime())) {
+                return String(value);
+            }
+            return new Intl.DateTimeFormat("en-IN", {
+                dateStyle: "medium",
+                timeStyle: "short"
+            }).format(date);
+        }
+
+        function formatFee(value) {
+            if (value == null || value === "") {
+                throw new Error("The saved application fee is unavailable.");
+            }
+            const amount = Number(value);
+            if (!Number.isFinite(amount) || amount < 0) {
+                throw new Error("The saved application fee is invalid.");
+            }
+            return new Intl.NumberFormat("en-IN", {
+                style: "currency",
+                currency: "INR",
+                minimumFractionDigits: 0,
+                maximumFractionDigits: 2
+            }).format(amount);
+        }
+
+        function redirectToLogin(message) {
+            showMessage(message, true);
+            window.setTimeout(function() {
+                window.location.replace(API_BASE_URL + "/login.html");
+            }, 1200);
+        }
+
+        function setDetail(id, value) {
+            document.getElementById(id).textContent =
+                value == null || value === "" ? "—" : String(value);
+        }
+
+        function renderApplication(application) {
+            setDetail("applicationId", application.applicationId);
+            setDetail("category", application.category);
+            setDetail("fromStop", application.fromStop);
+            setDetail("toStop", application.toStop);
+            setDetail("duration", application.duration);
+            setDetail("applicationDate", formatDate(application.applicationDate));
+            setDetail("status", application.status);
+            setDetail("feeAmount", formatFee(application.feeAmount));
+            paymentMessage.hidden = true;
+            paymentDetails.hidden = false;
+        }
+
+        function renderPaymentRecord(payment) {
+            document.getElementById("paymentStatus").textContent =
+                payment.status || "PENDING";
+            document.getElementById("savedTransactionReference").textContent =
+                payment.transactionReference || "—";
+            document.getElementById("paymentRecordNote").textContent =
+                payment.status === "VERIFIED"
+                    ? "An administrator manually verified this payment."
+                    : "This reference is pending manual verification; it does not confirm that payment was received.";
+            paymentRecord.hidden = false;
+            referenceForm.hidden = true;
+            referenceMessage.textContent = payment.status === "VERIFIED"
+                ? "An administrator manually verified this payment."
+                : "Reference submitted. Payment remains pending until manually verified.";
+            referenceMessage.className = "reference-message";
+        }
+
+        async function loadPaymentDetails() {
+            retryButton.hidden = true;
+            showMessage("Loading application details...", false);
+            referenceForm.hidden = true;
+            paymentRecord.hidden = true;
+            if (!applicationId || !/^[0-9]+$/.test(applicationId)) {
+                showMessage(
+                    "Select an application from My Applications to view its fee.",
+                    true
+                );
+                return;
+            }
+
+            try {
+                const sessionResponse = await fetch(
+                    API_BASE_URL + "/api/auth/me",
+                    { credentials: "include" }
+                );
+                const session = await readJson(sessionResponse);
+                if (!sessionResponse.ok) {
+                    throw new Error(
+                        session.detail || "Unable to check your login session."
+                    );
+                }
+                if (!session.authenticated) {
+                    redirectToLogin("Please log in to view this application.");
+                    return;
+                }
+                if (!session.registered) {
+                    showMessage(
+                        "Complete passenger registration to view this application.",
+                        true
+                    );
+                    window.setTimeout(function() {
+                        window.location.replace(API_BASE_URL + "/register.html");
+                    }, 1200);
+                    return;
+                }
+                csrfToken = session.csrfToken || "";
+                if (!csrfToken) {
+                    throw new Error(
+                        "Security token unavailable. Refresh the page and try again."
+                    );
+                }
+
+                const response = await fetch(
+                    API_BASE_URL + "/api/pass-applications",
+                    { credentials: "include" }
+                );
+                const applications = await readJson(response);
+                if (response.status === 401) {
+                    redirectToLogin("Your session expired. Please log in again.");
+                    return;
+                }
+                if (!response.ok) {
+                    throw new Error(
+                        applications.detail ||
+                        applications.message ||
+                        "Unable to load your application."
+                    );
+                }
+                if (!Array.isArray(applications)) {
+                    throw new Error(
+                        "The server returned an invalid applications response."
+                    );
+                }
+
+                const application = applications.find(function(item) {
+                    return String(item.applicationId) === applicationId;
+                });
+                if (!application) {
+                    showMessage(
+                        "This application was not found for your passenger account.",
+                        true
+                    );
+                    return;
+                }
+
+                renderApplication(application);
+
+                referenceMessage.textContent = "Checking payment reference...";
+                const paymentResponse = await fetch(
+                    API_BASE_URL + "/api/payments/applications/" +
+                        encodeURIComponent(applicationId),
+                    { credentials: "include" }
+                );
+                const payment = await readJson(paymentResponse);
+                if (paymentResponse.status === 401) {
+                    redirectToLogin("Your session expired. Please log in again.");
+                    return;
+                }
+                if (paymentResponse.status === 404) {
+                    paymentRecord.hidden = true;
+                    referenceMessage.textContent =
+                        "No transaction reference has been submitted for this application.";
+                    referenceForm.hidden = false;
+                    return;
+                }
+                if (!paymentResponse.ok) {
+                    throw new Error(
+                        payment.detail ||
+                        payment.message ||
+                        "Unable to load payment status."
+                    );
+                }
+                renderPaymentRecord(payment);
+            } catch (error) {
+                showMessage(
+                    error.message || "Unable to load your application details.",
+                    true
+                );
+                retryButton.hidden = false;
+                console.error(error);
+            }
+        }
+
+        referenceForm.addEventListener("submit", async function(event) {
+            event.preventDefault();
+            if (!referenceForm.reportValidity()) {
+                return;
+            }
+            if (!csrfToken) {
+                referenceMessage.textContent =
+                    "Security token unavailable. Refresh the page and try again.";
+                referenceMessage.className = "reference-message error";
+                return;
+            }
+
+            referenceSubmitButton.disabled = true;
+            referenceSubmitButton.textContent = "Submitting...";
+            referenceMessage.textContent =
+                "Submitting your reference for manual review...";
+            referenceMessage.className = "reference-message";
+
+            try {
+                const response = await fetch(API_BASE_URL + "/api/payments", {
+                    method: "POST",
+                    credentials: "include",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "X-CSRF-TOKEN": csrfToken
+                    },
+                    body: JSON.stringify({
+                        applicationId: Number(applicationId),
+                        transactionReference: document
+                            .getElementById("transactionReference")
+                            .value.trim()
+                    })
+                });
+                const result = await readJson(response);
+                if (response.status === 401) {
+                    redirectToLogin("Your session expired. Please log in again.");
+                    return;
+                }
+                if (!response.ok) {
+                    throw new Error(
+                        result.detail ||
+                        result.message ||
+                        "Unable to submit the transaction reference."
+                    );
+                }
+                if (
+                    response.status !== 201 ||
+                    result.applicationId == null ||
+                    String(result.applicationId) !== applicationId ||
+                    result.status !== "PENDING"
+                ) {
+                    throw new Error(
+                        "The server did not confirm that the reference was saved as pending."
+                    );
+                }
+
+                renderPaymentRecord(result);
+            } catch (error) {
+                referenceMessage.textContent =
+                    error.message || "Unable to submit the transaction reference.";
+                referenceMessage.className = "reference-message error";
+                referenceSubmitButton.disabled = false;
+                referenceSubmitButton.textContent =
+                    "Submit Reference for Review";
+                console.error(error);
+            }
+        });
+
+        retryButton.addEventListener("click", loadPaymentDetails);
+        loadPaymentDetails();
+    </script>
+</body>
+</html>

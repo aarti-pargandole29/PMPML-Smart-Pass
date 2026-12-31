@@ -1,0 +1,441 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PMPML SmartPass | Home</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .application-status-section {
+            padding: 36px 7%;
+            background: #f7faff;
+        }
+
+        .application-status-card {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 24px;
+            border: 1px solid #e3ebf4;
+            border-radius: 12px;
+            background: #ffffff;
+            box-shadow: 0 4px 14px rgba(18, 61, 112, 0.06);
+        }
+
+        .application-status-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            margin-bottom: 18px;
+        }
+
+        .application-status-heading h2 {
+            color: #123d70;
+            font-size: 26px;
+        }
+
+        .view-applications-link {
+            color: #1768ad;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .view-applications-link:hover {
+            text-decoration: underline;
+        }
+
+        .latest-application-status {
+            padding: 18px;
+            border-radius: 8px;
+            background: #f1f5f9;
+            color: #34495e;
+        }
+
+        .latest-application-status.error {
+            background: #fef2f2;
+            color: #991b1b;
+        }
+
+        .latest-status-label {
+            margin-bottom: 8px;
+            color: #637386;
+            font-size: 14px;
+        }
+
+        .latest-status-value {
+            color: #1768ad;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .latest-application-details {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 24px;
+            margin-top: 14px;
+            color: #637386;
+            font-size: 14px;
+        }
+
+        @media (max-width: 600px) {
+            .application-status-section {
+                padding: 28px 5%;
+            }
+
+            .application-status-heading {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .application-status-heading h2 {
+                font-size: 23px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <header>
+       <div class="logo">
+    <img src="image/pmpmlogo.jpeg.avif" alt="PMPML Logo">
+    PMPML <span>SmartPass</span>
+</div>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="#about">About Us</a>
+            <a href="#services">Pass Services</a>
+            <a href="#contact">Contact</a>
+        </nav>
+
+        <div class="nav-buttons">
+
+    <a href="login.html" class="login-btn" id="loginLink">Login</a>
+    <a href="register.html" class="register-btn" id="registerLink">Register</a>
+
+    <div class="user-menu" id="userMenu" style="display: none; position: relative;">
+
+        <button type="button" id="userNameBtn"
+                style="background: none; border: 0; color: #1768ad; font-weight: bold; cursor: pointer;">
+            Passenger Name ▼
+        </button>
+
+        <div class="profile-dropdown" id="profileDropdown"
+             style="display: none; position: absolute; right: 0; top: 100%; min-width: 140px; padding: 10px; background: white; box-shadow: 0 4px 12px rgba(0,0,0,0.12); z-index: 10;">
+
+            <a href="my-applications.html" style="display: block; padding: 8px; color: #1768ad; text-decoration: none;">My Applications</a>
+            <a href="profile.html" style="display: block; padding: 8px; color: #1768ad; text-decoration: none;">My Profile</a>
+            <button type="button" id="logoutBtn" style="width: 100%; padding: 8px; border: 0; background: white; color: #1768ad; text-align: left; cursor: pointer;">Logout</button>
+
+        </div>
+
+    </div>
+    <button type="button" id="unregisteredLogoutBtn"
+            style="display: none; padding: 10px 20px; border: 1px solid #1768ad; border-radius: 6px; background: white; color: #1768ad; font-weight: bold; cursor: pointer;">Logout</button>
+    <span id="sessionMessage" role="status"></span>
+
+</div>
+    </header>
+
+
+    <!-- Hero Section -->
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <p class="welcome">WELCOME TO PMPML SMARTPASS</p>
+
+            <h1>Your Journey,<br>
+                Your Pass,<br>
+                <span>All Online.</span>
+            </h1>
+
+            <p class="hero-description">
+                Apply for your PMPML bus pass online.
+                Register, select your pass category and
+                manage your bus pass easily from anywhere.
+            </p>
+
+            <a href="register.html" class="apply-btn">
+                Apply for Bus Pass →
+            </a>
+
+        </div>
+
+        <div class="hero-image">
+    <img src="image/pmpml-bus.webp" alt="PMPML Green City Bus">
+</div>
+
+    </section>
+
+    <section class="application-status-section" id="applicationStatusSection"
+             aria-labelledby="applicationStatusTitle" hidden>
+        <div class="application-status-card">
+            <div class="application-status-heading">
+                <h2 id="applicationStatusTitle">Application Status</h2>
+                <a class="view-applications-link" href="my-applications.html">
+                    View All Applications
+                </a>
+            </div>
+            <div id="latestStatusMessage" class="latest-application-status"
+                 role="status" aria-live="polite">
+                Loading your latest application...
+            </div>
+            <div id="latestApplication" hidden>
+                <p class="latest-status-label">Latest application status</p>
+                <p id="latestStatus" class="latest-status-value"></p>
+                <div class="latest-application-details">
+                    <span id="latestApplicationId"></span>
+                    <span id="latestApplicationCategory"></span>
+                    <span id="latestApplicationDate"></span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Pass Categories -->
+    <section class="services" id="services">
+
+        <h2>Choose Your Pass Category</h2>
+
+        <p class="section-description">
+            We provide convenient online bus pass registration
+            for different passenger categories.
+        </p>
+
+        <div class="service-container">
+
+            <div class="service-card">
+                <div class="service-icon">🎓</div>
+                <h3>Student Pass</h3>
+                <p>
+                    Special pass application for eligible
+                    school and college students.
+                </p>
+               <a href="apply.html?category=student">Apply Now →</a>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">👤</div>
+                <h3>General Pass</h3>
+                <p>
+                    Convenient bus pass registration
+                    for regular passengers.
+                </p>
+                <a href="apply.html?category=general">Apply Now →</a>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">👴</div>
+                <h3>Senior Citizen Pass</h3>
+                <p>
+                    Online application for eligible
+                    senior citizen passengers.
+                </p>
+                <a href="apply.html?category=senior">Apply Now →</a>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- About Section -->
+    <section class="about" id="about">
+
+        <h2>About PMPML SmartPass</h2>
+
+        <p>
+            PMPML SmartPass is an online bus pass registration
+            platform designed to make the application process
+            easier and more convenient. Passengers can apply
+            online, upload documents, track applications and
+            access their digital bus passes.
+        </p>
+
+    </section>
+
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+
+        <h2>Need Help?</h2>
+
+        <p>
+            Have questions about registration or bus passes?
+            Contact our support team.
+        </p>
+
+        <a href="mailto:support@example.com">Contact Support</a>
+
+    </section>
+
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 PMPML SmartPass. Academic Project.</p>
+        <p>Designed for convenient online bus pass registration.</p>
+    </footer>
+<script>
+
+    const loginLink = document.getElementById("loginLink");
+    const registerLink = document.getElementById("registerLink");
+    const userMenu = document.getElementById("userMenu");
+    const userNameBtn = document.getElementById("userNameBtn");
+    const profileDropdown = document.getElementById("profileDropdown");
+    const unregisteredLogoutBtn =
+        document.getElementById("unregisteredLogoutBtn");
+    const sessionMessage = document.getElementById("sessionMessage");
+    const applicationStatusSection =
+        document.getElementById("applicationStatusSection");
+    const latestStatusMessage =
+        document.getElementById("latestStatusMessage");
+    const latestApplication =
+        document.getElementById("latestApplication");
+    let csrfToken = "";
+
+    function showLatestStatusMessage(message, isError) {
+        latestStatusMessage.textContent = message;
+        latestStatusMessage.className = isError
+            ? "latest-application-status error"
+            : "latest-application-status";
+        latestStatusMessage.hidden = false;
+        latestApplication.hidden = true;
+    }
+
+    async function readApiResponse(response) {
+        const contentType = response.headers.get("content-type") || "";
+        if (contentType.includes("json")) {
+            return response.json();
+        }
+        return {};
+    }
+
+    async function loadLatestApplication() {
+        showLatestStatusMessage("Loading your latest application...", false);
+        try {
+            const response = await fetch("/api/pass-applications", {
+                credentials: "include"
+            });
+            const applications = await readApiResponse(response);
+            if (response.status === 401) {
+                showLatestStatusMessage(
+                    "Your session has expired. Redirecting to login...",
+                    true
+                );
+                window.setTimeout(function() {
+                    window.location.replace("login.html");
+                }, 1200);
+                return;
+            }
+            if (!response.ok) {
+                throw new Error(
+                    applications.detail ||
+                    applications.message ||
+                    "Unable to load your application status."
+                );
+            }
+            if (!Array.isArray(applications)) {
+                throw new Error("The server returned an invalid applications response.");
+            }
+            if (applications.length === 0) {
+                showLatestStatusMessage(
+                    "You have not submitted any application yet.",
+                    false
+                );
+                return;
+            }
+
+            const latest = applications[0];
+            if (!latest || typeof latest.status !== "string" || !latest.status.trim()) {
+                throw new Error("The latest application status is unavailable.");
+            }
+
+            document.getElementById("latestStatus").textContent = latest.status;
+            document.getElementById("latestApplicationId").textContent =
+                "Application #" + latest.applicationId;
+            document.getElementById("latestApplicationCategory").textContent =
+                latest.category || "";
+            document.getElementById("latestApplicationDate").textContent =
+                latest.applicationDate
+                    ? new Date(latest.applicationDate).toLocaleDateString("en-IN")
+                    : "";
+            latestStatusMessage.hidden = true;
+            latestApplication.hidden = false;
+        } catch (error) {
+            showLatestStatusMessage(
+                error.message || "Unable to load your application status.",
+                true
+            );
+            console.error(error);
+        }
+    }
+
+    async function loadAccountStatus() {
+        const response = await fetch("/api/auth/me", {
+            credentials: "include"
+        });
+        const status = await readApiResponse(response);
+        if (!response.ok) {
+            throw new Error(status.detail || "Unable to load account status.");
+        }
+        csrfToken = status.csrfToken;
+
+        if (status.authenticated && status.registered) {
+            loginLink.style.display = "none";
+            registerLink.style.display = "none";
+            userMenu.style.display = "block";
+            unregisteredLogoutBtn.style.display = "none";
+            userNameBtn.textContent = status.fullName + " ▼";
+            applicationStatusSection.hidden = false;
+            loadLatestApplication();
+        } else if (status.authenticated) {
+            loginLink.style.display = "none";
+            registerLink.style.display = "block";
+            userMenu.style.display = "none";
+            unregisteredLogoutBtn.style.display = "block";
+        } else {
+            loginLink.style.display = "block";
+            registerLink.style.display = "block";
+            userMenu.style.display = "none";
+            unregisteredLogoutBtn.style.display = "none";
+        }
+    }
+
+    async function logout() {
+        try {
+            const response = await fetch("/api/auth/logout", {
+                method: "POST",
+                headers: { "X-CSRF-TOKEN": csrfToken }
+            });
+            if (!response.ok) {
+                const result = await response.json();
+                throw new Error(result.detail || "Logout failed.");
+            }
+            window.location.reload();
+        } catch (error) {
+            sessionMessage.textContent = error.message;
+            console.error(error);
+        }
+    }
+
+    userNameBtn.addEventListener("click", function() {
+        profileDropdown.style.display =
+            profileDropdown.style.display === "none" ? "block" : "none";
+    });
+    document.getElementById("logoutBtn").addEventListener("click", logout);
+    unregisteredLogoutBtn.addEventListener("click", logout);
+
+    loadAccountStatus().catch(function(error) {
+        sessionMessage.textContent = error.message;
+        console.error(error);
+    });
+
+</script>
+</body>
+</html>

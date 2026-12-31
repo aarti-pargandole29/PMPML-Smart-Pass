@@ -1,0 +1,631 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apply for Bus Pass | PMPML SmartPass</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        body {
+            background: #ffffff;
+            font-family: Arial, sans-serif;
+            color: #333333;
+        }
+
+        .application-container {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 30px;
+            background: #F8FAFC;
+            border: 1px solid #E5E7EB;
+            border-radius: 12px;
+        }
+
+        h1, h2, h3 {
+            color: #183F63;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #777777;
+            margin-bottom: 30px;
+        }
+
+        .section {
+            border-top: 1px solid #E5E7EB;
+            padding-top: 20px;
+            margin-top: 25px;
+        }
+
+        .section h3 {
+            margin-bottom: 18px;
+        }
+
+        .form-group {
+            margin-bottom: 17px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 7px;
+            color: #183F63;
+            font-weight: 600;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #D1D5DB;
+            border-radius: 6px;
+            box-sizing: border-box;
+            background: white;
+            font-size: 15px;
+        }
+
+        input[readonly] {
+            background: #F1F5F9;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 14px;
+            background: #2687CC;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+
+        .submit-btn:hover {
+            background: #176FAE;
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: #2687CC;
+            text-decoration: none;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .note {
+            font-size: 13px;
+            color: #777777;
+            margin-top: 6px;
+        }
+
+        .form-message {
+            margin-top: 16px;
+            padding: 12px;
+            border-radius: 6px;
+        }
+
+        .form-message.info {
+            color: #183F63;
+            background: #EFF6FF;
+        }
+
+        .form-message.success {
+            color: #166534;
+            background: #F0FDF4;
+        }
+
+        .form-message.error {
+            color: #B91C1C;
+            background: #FEF2F2;
+        }
+
+        @media(max-width: 600px) {
+            .application-container {
+                margin: 15px;
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="application-container">
+
+    <h1>Bus Pass Application</h1>
+    <p class="subtitle">
+        Apply for your PMPML SmartPass online.
+    </p>
+
+    <form id="applyForm">
+
+        <!-- PASSENGER DETAILS -->
+        <div class="section">
+            <h3>1. Passenger Details</h3>
+
+            <div class="form-group">
+                <label>Full Name</label>
+                <input type="text" id="fullName" readonly required>
+            </div>
+
+            <div class="form-group">
+                <label>Date of Birth</label>
+                <input type="date" id="dob" readonly>
+            </div>
+
+            <div class="form-group">
+                <label>Age</label>
+                <input type="number" id="age" readonly>
+            </div>
+
+            <div class="form-group">
+                <label>Gender</label>
+                <input type="text" id="gender" readonly>
+            </div>
+
+            <div class="form-group">
+                <label>Mobile Number</label>
+                <input type="tel" id="mobile" readonly required>
+            </div>
+
+            <div class="form-group">
+                <label>Email Address</label>
+                <input type="email" id="email" readonly>
+            </div>
+
+            <div class="form-group">
+                <label>Aadhaar Card - Last 4 Digits</label>
+                <input
+                    type="text"
+                    id="aadhaarLast4"
+                    placeholder="Enter last 4 digits"
+                    maxlength="4"
+                    inputmode="numeric"
+                    pattern="[0-9]{4}"
+                    required
+                >
+                <p class="note">
+                    Enter only the last four digits. Do not enter your full Aadhaar number.
+                </p>
+            </div>
+        </div>
+
+        <!-- CATEGORY DETAILS -->
+        <div class="section">
+            <h3>2. Pass Category</h3>
+
+            <div class="form-group">
+                <label>Selected Category</label>
+                <input type="text" id="categoryDisplay" readonly>
+            </div>
+
+            <div id="studentFields" class="hidden">
+
+                <h3>Student Details</h3>
+
+                <div class="form-group">
+                    <label>School / College Name</label>
+                    <input type="text" id="institution">
+                </div>
+
+                <div class="form-group">
+                    <label>Student ID Number</label>
+                    <input type="text" id="studentId">
+                </div>
+
+                <div class="form-group">
+                    <label>Upload Student ID Proof</label>
+                    <input type="file" id="studentDocument"
+                           accept=".jpg,.jpeg,.png,.pdf">
+                </div>
+
+            </div>
+
+            <div id="seniorFields" class="hidden">
+
+                <h3>Senior Citizen Details</h3>
+
+                <div class="form-group">
+                    <label>Upload Age Proof</label>
+                    <input type="file" id="ageProof"
+                           accept=".jpg,.jpeg,.png,.pdf">
+                </div>
+
+            </div>
+        </div>
+
+        <!-- ROUTE DETAILS -->
+        <div class="section">
+            <h3>3. Bus Route Details</h3>
+
+            <div class="form-group">
+                <label>Starting Bus Stop</label>
+                <input
+                    type="text"
+                    id="fromStop"
+                    list="busStops"
+                    placeholder="Type starting stop name"
+                    autocomplete="off"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label>Destination Bus Stop</label>
+                <input
+                    type="text"
+                    id="toStop"
+                    list="busStops"
+                    placeholder="Type destination stop name"
+                    autocomplete="off"
+                    required
+                >
+            </div>
+
+            <datalist id="busStops"></datalist>
+
+            <p class="note">
+                Start typing a stop name to see matching suggestions.
+            </p>
+        </div>
+
+        <!-- PASS DURATION -->
+        <div class="section">
+            <h3>4. Pass Duration</h3>
+
+            <div class="form-group">
+                <label>Select Pass Duration</label>
+
+                <select id="duration" required>
+                    <option value="">Select Pass Duration</option>
+                    <option value="One Day">One Day Pass</option>
+                    <option value="Monthly">Monthly Pass</option>
+                </select>
+            </div>
+        </div>
+
+        <button type="submit" class="submit-btn" disabled>
+            Submit Application
+        </button>
+
+        <p id="formMessage" class="form-message info" role="status"
+           aria-live="polite">
+            Checking your session and loading passenger details...
+        </p>
+
+    </form>
+
+    <a href="index.html" class="back-link">
+        ← Back to Homepage
+    </a>
+
+</div>
+
+<script>
+
+    const API_BASE_URL = window.location.port === "5500"
+        ? "http://localhost:8080"
+        : window.location.origin;
+    const APPLICATION_SUBMISSION_ENDPOINT =
+        API_BASE_URL + "/api/pass-applications";
+    let passenger = null;
+    let csrfToken = "";
+    let applicationReady = false;
+
+    const form = document.getElementById("applyForm");
+    const submitButton = form.querySelector('button[type="submit"]');
+    const formMessage = document.getElementById("formMessage");
+    const backHomeLink = document.querySelector(".back-link");
+
+    backHomeLink.href = API_BASE_URL + "/index.html";
+
+    function navigateToBackendPage(page) {
+        window.location.assign(API_BASE_URL + "/" + page);
+    }
+
+    function requestErrorMessage(error, fallback) {
+        if (error instanceof TypeError) {
+            return "Cannot connect to the SmartPass backend at " +
+                API_BASE_URL + ". Start Spring Boot and try again.";
+        }
+        return error.message || fallback;
+    }
+
+    function showMessage(message, type) {
+        formMessage.textContent = message;
+        formMessage.className = "form-message " + type;
+        formMessage.hidden = false;
+    }
+
+    async function readResponse(response) {
+        const contentType = response.headers.get("content-type") || "";
+        if (contentType.includes("json")) {
+            return response.json();
+        }
+        return {};
+    }
+
+    async function loadPassengerDetails() {
+        try {
+            const sessionResponse = await fetch(API_BASE_URL + "/api/auth/me", {
+                credentials: "include"
+            });
+            const session = await readResponse(sessionResponse);
+
+            if (!sessionResponse.ok) {
+                throw new Error(
+                    session.detail || "Unable to check your login session."
+                );
+            }
+            if (!session.authenticated) {
+                showMessage("Please log in before applying for a bus pass.", "error");
+                navigateToBackendPage("login.html");
+                return;
+            }
+            if (!session.registered) {
+                showMessage(
+                    "Complete passenger registration before applying for a bus pass.",
+                    "error"
+                );
+                navigateToBackendPage("register.html");
+                return;
+            }
+            if (!session.csrfToken) {
+                throw new Error("Security token unavailable. Please refresh and try again.");
+            }
+
+            csrfToken = session.csrfToken;
+            const profileResponse = await fetch(
+                API_BASE_URL + "/api/passengers/me",
+                {
+                    credentials: "include"
+                }
+            );
+            passenger = await readResponse(profileResponse);
+
+            if (!profileResponse.ok) {
+                throw new Error(
+                    passenger.detail || "Unable to load your passenger profile."
+                );
+            }
+            if (
+                !passenger.fullName ||
+                !passenger.dateOfBirth ||
+                !passenger.gender ||
+                !passenger.mobile ||
+                !passenger.email
+            ) {
+                passenger = null;
+                showMessage(
+                    "Your passenger registration is incomplete. Please complete it before applying.",
+                    "error"
+                );
+                navigateToBackendPage("register.html");
+                return;
+            }
+
+            const [birthYear, birthMonth, birthDay] =
+                passenger.dateOfBirth.split("-").map(Number);
+            const birthDate = new Date(birthYear, birthMonth - 1, birthDay);
+            if (Number.isNaN(birthDate.getTime())) {
+                throw new Error("Your profile has an invalid date of birth.");
+            }
+
+            const today = new Date();
+            let age = today.getFullYear() - birthYear;
+            if (
+                today.getMonth() + 1 < birthMonth ||
+                (today.getMonth() + 1 === birthMonth &&
+                 today.getDate() < birthDay)
+            ) {
+                age--;
+            }
+            passenger.age = age;
+
+            document.getElementById("fullName").value = passenger.fullName;
+            document.getElementById("dob").value = passenger.dateOfBirth;
+            document.getElementById("age").value = age;
+            document.getElementById("gender").value = passenger.gender;
+            document.getElementById("mobile").value = passenger.mobile;
+            document.getElementById("email").value = passenger.email;
+            applicationReady = true;
+            submitButton.disabled = false;
+            formMessage.hidden = true;
+        } catch (error) {
+            showMessage(
+                requestErrorMessage(
+                    error,
+                    "Unable to load your passenger details."
+                ),
+                "error"
+            );
+            console.error(error);
+        }
+    }
+
+    const params = new URLSearchParams(window.location.search);
+    const categoryMap = {
+        student: "Student",
+        general: "General",
+        senior: "Senior Citizen"
+    };
+    const selectedCategory = categoryMap[params.get("category")];
+
+    const categoryDisplay = document.getElementById("categoryDisplay");
+    const studentFields = document.getElementById("studentFields");
+    const seniorFields = document.getElementById("seniorFields");
+    const institution = document.getElementById("institution");
+    const studentId = document.getElementById("studentId");
+    const studentDocument = document.getElementById("studentDocument");
+    const ageProof = document.getElementById("ageProof");
+
+    if (!selectedCategory) {
+        showMessage(
+            "Please select a pass category from the homepage.",
+            "error"
+        );
+        navigateToBackendPage("index.html");
+    } else {
+        categoryDisplay.value = selectedCategory;
+    }
+
+    if (selectedCategory === "Student") {
+        studentFields.classList.remove("hidden");
+        institution.required = true;
+        studentId.required = true;
+        studentDocument.required = true;
+    }
+
+    if (selectedCategory === "Senior Citizen") {
+        seniorFields.classList.remove("hidden");
+        ageProof.required = true;
+    }
+
+    const busStops = [
+        "Alandi", "Akurdi", "Aundh", "Baner",
+        "Balewadi", "Bhosari", "Bhekrai Nagar",
+        "Chakan", "Chinchwad", "Chikhali",
+        "Deccan Gymkhana", "Dapodi", "Hadapsar",
+        "Hinjawadi Phase 1", "Hinjawadi Phase 2",
+        "Hinjawadi Phase 3", "Katraj", "Kharadi",
+        "Kothrud", "Kondhwa", "Lohegaon",
+        "Magarpatta", "Nigdi", "Pimpri",
+        "Pimple Gurav", "Pimple Saudagar",
+        "Ravet", "Shivajinagar", "Swargate",
+        "Talegaon", "Wakad", "Wagholi",
+        "Warje", "Yerawada"
+    ];
+
+    const datalist = document.getElementById("busStops");
+    busStops.sort().forEach(function(stop) {
+        const option = document.createElement("option");
+        option.value = stop;
+        datalist.appendChild(option);
+    });
+
+    form.addEventListener("submit", async function(event) {
+        event.preventDefault();
+
+        if (!applicationReady || !passenger || !csrfToken) {
+            showMessage(
+                "Your login and passenger profile must be ready before applying.",
+                "error"
+            );
+            return;
+        }
+        if (!form.reportValidity()) {
+            return;
+        }
+
+        const aadhaar = document.getElementById("aadhaarLast4").value.trim();
+        if (!/^[0-9]{4}$/.test(aadhaar)) {
+            showMessage("Please enter exactly four Aadhaar digits.", "error");
+            return;
+        }
+
+        const fromStop = document.getElementById("fromStop").value.trim();
+        const toStop = document.getElementById("toStop").value.trim();
+        if (fromStop.toLowerCase() === toStop.toLowerCase()) {
+            showMessage(
+                "Starting stop and destination cannot be the same.",
+                "error"
+            );
+            return;
+        }
+
+        const application = {
+            aadhaarLast4: aadhaar,
+            category: selectedCategory,
+            institution: selectedCategory === "Student"
+                ? institution.value.trim()
+                : null,
+            studentId: selectedCategory === "Student"
+                ? studentId.value.trim()
+                : null,
+            fromStop: fromStop,
+            toStop: toStop,
+            duration: document.getElementById("duration").value
+        };
+
+        const requestBody = new FormData();
+        requestBody.append(
+            "application",
+            new Blob([JSON.stringify(application)], { type: "application/json" })
+        );
+        if (selectedCategory === "Student") {
+            requestBody.append("studentDocument", studentDocument.files[0]);
+        } else if (selectedCategory === "Senior Citizen") {
+            requestBody.append("ageProof", ageProof.files[0]);
+        }
+
+        submitButton.disabled = true;
+        submitButton.textContent = "Submitting...";
+        showMessage("Submitting your bus pass application...", "info");
+
+        try {
+            const response = await fetch(APPLICATION_SUBMISSION_ENDPOINT, {
+                method: "POST",
+                credentials: "include",
+                headers: {
+                    "X-CSRF-TOKEN": csrfToken
+                },
+                body: requestBody
+            });
+            const result = await readResponse(response);
+
+            if (!response.ok) {
+                throw new Error(
+                    result.detail ||
+                    result.message ||
+                    "Application submission failed. Please try again."
+                );
+            }
+            if (
+                response.status !== 201 ||
+                !result ||
+                result.applicationId == null ||
+                !String(result.applicationId).trim()
+            ) {
+                throw new Error(
+                    "The backend did not confirm that your application was saved."
+                );
+            }
+
+            showMessage(
+                result.message ||
+                    "Your application #" + result.applicationId +
+                    " has been submitted successfully.",
+                "success"
+            );
+            submitButton.textContent = "Application Submitted";
+            window.setTimeout(function() {
+                navigateToBackendPage("index.html");
+            }, 2500);
+        } catch (error) {
+            showMessage(
+                requestErrorMessage(error, "Unable to submit your application."),
+                "error"
+            );
+            submitButton.disabled = false;
+            submitButton.textContent = "Submit Application";
+            console.error(error);
+        }
+    });
+
+    submitButton.disabled = true;
+    loadPassengerDetails();
+
+</script>
+
+</body>
+</html>
