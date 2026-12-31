@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pass Services | PMPML SmartPass</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .services-header {
+            gap: 24px;
+        }
+
+        .services-header .logo {
+            text-decoration: none;
+        }
+
+        .back-home-link {
+            display: inline-block;
+            padding: 12px 20px;
+            border-radius: 6px;
+            background: #1768ad;
+            color: #ffffff;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .back-home-link:hover {
+            background: #0d4d87;
+        }
+
+        .services-page-title {
+            padding: 36px 7% 0;
+            color: #123d70;
+            font-size: 32px;
+            text-align: center;
+        }
+
+        .student-pass-section {
+            max-width: 1160px;
+            margin: 0 auto 34px;
+            padding: 26px;
+            border: 1px solid #e3ebf4;
+            border-radius: 14px;
+            background: #f7f9fc;
+            text-align: left;
+        }
+
+        .student-pass-section > h3 {
+            color: #123d70;
+            font-size: 24px;
+        }
+
+        .student-pass-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 16px;
+            margin-top: 18px;
+        }
+
+        .student-pass-card {
+            padding: 20px;
+            border: 1px solid #e3ebf4;
+            border-radius: 12px;
+            background: #ffffff;
+            box-shadow: 0 4px 12px rgba(18, 61, 112, 0.05);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .student-pass-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(18, 61, 112, 0.1);
+        }
+
+        .student-pass-card h4 {
+            margin-bottom: 12px;
+            color: #123d70;
+            font-size: 18px;
+        }
+
+        .student-pass-price {
+            margin-bottom: 5px;
+            color: #1768ad;
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        .student-pass-validity {
+            color: #637386;
+            line-height: 1.6;
+        }
+
+        .student-pass-card details {
+            margin-top: 14px;
+        }
+
+        .student-pass-card summary {
+            color: #1768ad;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .student-pass-card details p {
+            margin-top: 10px;
+            color: #637386;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .daily-pass-note {
+            margin-top: 18px;
+            padding: 12px 15px;
+            border-radius: 8px;
+            background: #ffffff;
+            color: #123d70;
+            font-weight: bold;
+            line-height: 1.6;
+        }
+
+        .daily-pass-offers {
+            max-width: 1160px;
+            margin: 0 auto 38px;
+        }
+
+        .daily-pass-offers > h3 {
+            margin-bottom: 18px;
+            color: #123d70;
+            font-size: 24px;
+        }
+
+        .daily-pass-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+        }
+
+        .daily-pass-card {
+            text-align: left;
+        }
+
+        .daily-pass-card h4 {
+            margin-bottom: 12px;
+            color: #123d70;
+            font-size: 19px;
+        }
+
+        .daily-pass-price {
+            color: #1768ad !important;
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        .daily-pass-card details {
+            margin-top: 14px;
+            text-align: left;
+        }
+
+        .daily-pass-card summary {
+            color: #1768ad;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .daily-pass-card details p {
+            margin-top: 10px;
+            font-size: 14px;
+        }
+
+        @media (max-width: 850px) {
+            .services-header {
+                flex-wrap: wrap;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .services-page-title {
+                padding: 28px 5% 0;
+                font-size: 27px;
+            }
+
+            .student-pass-section {
+                padding: 20px;
+            }
+
+            .student-pass-grid,
+            .daily-pass-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 500px) {
+            .services-header {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="services-header">
+        <a class="logo" href="index.html" aria-label="PMPML SmartPass home">
+            <img src="image/pmpmlogo.jpeg.avif" alt="">
+            PMPML <span>SmartPass</span>
+        </a>
+        <a class="back-home-link" href="index.html">Back to Home</a>
+    </header>
+
+    <main>
+        <h1 class="services-page-title">Pass Services</h1>
+        <section class="services" aria-labelledby="passOptionsTitle">
+            <h2 id="passOptionsTitle">Choose Your Pass Category</h2>
+            <p class="section-description">
+                We provide convenient online bus pass registration
+                for different passenger categories.
+            </p>
+
+            <div class="student-pass-section">
+                <h3>Student Pass (All Routes)</h3>
+                <div class="student-pass-grid">
+                    <article class="student-pass-card">
+                        <h4>Student Annual Pass</h4>
+                        <p class="student-pass-price">₹5000</p>
+                        <p class="student-pass-validity">Valid for 365 days</p>
+                        <details>
+                            <summary>Tap for details</summary>
+                            <p>
+                                All-route student pass, priced at ₹5000 and
+                                valid for 365 days.
+                            </p>
+                        </details>
+                    </article>
+                    <article class="student-pass-card">
+                        <h4>Student Monthly Pass</h4>
+                        <p class="student-pass-price">₹750</p>
+                        <p class="student-pass-validity">Valid for 30 days</p>
+                        <details>
+                            <summary>Tap for details</summary>
+                            <p>
+                                All-route student pass, priced at ₹750 and
+                                valid for 30 days.
+                            </p>
+                        </details>
+                    </article>
+                    <article class="student-pass-card">
+                        <h4>Student Half-Yearly Pass</h4>
+                        <p class="student-pass-price">₹3000</p>
+                        <p class="student-pass-validity">Valid for 182 days</p>
+                        <details>
+                            <summary>Tap for details</summary>
+                            <p>
+                                All-route student pass, priced at ₹3000 and
+                                valid for 182 days.
+                            </p>
+                        </details>
+                    </article>
+                    <article class="student-pass-card">
+                        <h4>Student Quarterly Pass</h4>
+                        <p class="student-pass-price">₹2000</p>
+                        <p class="student-pass-validity">Valid for 90 days</p>
+                        <details>
+                            <summary>Tap for details</summary>
+                            <p>
+                                All-route student pass, priced at ₹2000 and
+                                valid for 90 days.
+                            </p>
+                        </details>
+                    </article>
+                </div>
+                <p class="daily-pass-note">
+                    Daily Passes On Bus – Pass Available at Pass Center
+                </p>
+            </div>
+
+            <div class="daily-pass-offers">
+                <h3>Daily Pass Options</h3>
+                <div class="daily-pass-grid">
+                    <article class="service-card daily-pass-card">
+                        <h4>Senior Citizen Daily Pass</h4>
+                        <p class="daily-pass-price">₹35</p>
+                        <p>Validity: 1 day</p>
+                        <details>
+                            <summary>Tap for details</summary>
+                            <p>
+                                Senior Citizen Daily Pass for ₹35, valid for
+                                1 day.
+                            </p>
+                        </details>
+                    </article>
+                    <article class="service-card daily-pass-card">
+                        <h4>Passenger Daily Pass (All Operational Area)</h4>
+                        <p class="daily-pass-price">₹150</p>
+                        <p>Validity: 1 day</p>
+                        <details>
+                            <summary>Tap for details</summary>
+                            <p>
+                                Passenger Daily Pass for the all operational
+                                area, priced at ₹150 and valid for 1 day.
+                            </p>
+                        </details>
+                    </article>
+                    <article class="service-card daily-pass-card">
+                        <h4>Passenger Daily Pass (Limited Area)</h4>
+                        <p class="daily-pass-price">₹70</p>
+                        <p>Validity: 1 day</p>
+                        <details>
+                            <summary>Tap for details</summary>
+                            <p>
+                                Passenger Daily Pass for a limited area, priced
+                                at ₹70 and valid for 1 day.
+                            </p>
+                        </details>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 PMPML SmartPass. Academic Project.</p>
+        <p>Designed for convenient online bus pass registration.</p>
+    </footer>
+</body>
+</html>

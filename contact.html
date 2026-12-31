@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact | PMPML SmartPass</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .contact-header {
+            gap: 24px;
+        }
+
+        .contact-header .logo {
+            text-decoration: none;
+        }
+
+        .back-home-link {
+            display: inline-block;
+            padding: 12px 20px;
+            border-radius: 6px;
+            background: #1768ad;
+            color: #ffffff;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .back-home-link:hover {
+            background: #0d4d87;
+        }
+
+        .contact-info-page {
+            padding: 48px 7% 70px;
+            background: #ffffff;
+        }
+
+        .contact-info-content {
+            max-width: 960px;
+            margin: 0 auto;
+        }
+
+        .contact-info-content > h1 {
+            margin-bottom: 30px;
+            color: #123d70;
+            font-size: 32px;
+            text-align: center;
+        }
+
+        .contact-info-card {
+            padding: 28px 30px;
+            border: 1px solid #e3ebf4;
+            border-radius: 14px;
+            background: #f7f9fc;
+            box-shadow: 0 4px 14px rgba(18, 61, 112, 0.06);
+        }
+
+        .contact-info-card > h2 {
+            margin-bottom: 8px;
+            color: #123d70;
+            font-size: 26px;
+        }
+
+        .contact-organization,
+        .contact-description {
+            color: #637386;
+            font-size: 16px;
+            line-height: 1.8;
+        }
+
+        .contact-organization {
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .contact-details {
+            display: grid;
+            gap: 16px;
+            margin-top: 24px;
+        }
+
+        .contact-detail {
+            padding: 18px 20px;
+            border: 1px solid #e3ebf4;
+            border-radius: 10px;
+            background: #ffffff;
+        }
+
+        .contact-detail h3 {
+            margin-bottom: 7px;
+            color: #123d70;
+            font-size: 18px;
+        }
+
+        .contact-detail p,
+        .contact-detail address {
+            color: #637386;
+            font-size: 16px;
+            font-style: normal;
+            line-height: 1.7;
+        }
+
+        .contact-detail a {
+            color: #1768ad;
+            font-weight: 600;
+            overflow-wrap: anywhere;
+        }
+
+        @media (max-width: 600px) {
+            .contact-header {
+                flex-direction: column;
+            }
+
+            .contact-info-page {
+                padding: 36px 5% 50px;
+            }
+
+            .contact-info-card {
+                padding: 21px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="contact-header">
+        <a class="logo" href="index.html" aria-label="PMPML SmartPass home">
+            <img src="image/pmpmlogo.jpeg.avif" alt="">
+            PMPML <span>SmartPass</span>
+        </a>
+        <a class="back-home-link" href="index.html">Back to Home</a>
+    </header>
+
+    <main class="contact-info-page">
+        <div class="contact-info-content">
+            <h1>Contact Us</h1>
+            <article class="contact-info-card">
+                <h2>PMPML</h2>
+                <p class="contact-organization">
+                    Pune Mahanagar Parivahan Mahamandal Ltd.
+                </p>
+                <p class="contact-description">
+                    Public transport service for Pune and Pimpri-Chinchwad region.
+                </p>
+
+                <div class="contact-details">
+                    <section class="contact-detail">
+                        <h3>Address</h3>
+                        <address>
+                            PMT Building, Shankar Sheth Road, Swargate, Pune,
+                            Maharashtra- 411037
+                        </address>
+                    </section>
+                    <section class="contact-detail">
+                        <h3>Phone</h3>
+                        <p><a href="tel:02024440417">020-24440417</a></p>
+                    </section>
+                    <section class="contact-detail">
+                        <h3>Email</h3>
+                        <p>
+                            <a href="mailto:complaint@pmpml.org">
+                                complaint@pmpml.org
+                            </a>
+                        </p>
+                    </section>
+                </div>
+            </article>
+        </div>
+    </main>
+
+    <footer>
+        <p>© 2026 PMPML SmartPass. Academic Project.</p>
+        <p>Designed for convenient online bus pass registration.</p>
+    </footer>
+</body>
+</html>
